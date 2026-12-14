@@ -43,7 +43,7 @@ Combinando um backend assíncrono de alta performance (**FastAPI + asyncio + 60 
 ---
 
 <a id="preview"></a>
-## Preview
+## 📸 Preview da Interface
 
 > Capturas reais em resolução **Full HD (`1920×1080`)** rodando no Windows com o tema **OLED True Black (`#000000`)** e telemetria WebSocket ao vivo.
 
@@ -52,10 +52,47 @@ Combinando um backend assíncrono de alta performance (**FastAPI + asyncio + 60 
 | ![Visão Geral OLED](docs/screenshots/overview-oled.png) | ![Sentinel SOC Radar](docs/screenshots/sentinel-soc-radar.png) |
 | *Score de Saúde (0–100), MOS Score VoIP/Games, Throughput, WAN Tracker e KPIs arrastáveis.* | *Radar Scanner SVG animado, ARP/MITM Watch, Rogue Guard, Firewall Windows e Anomalias Z-Score.* |
 
-| Monitor Ao Vivo — Grid Modular & Multi-Protocolo | Central Gaming (STUN NAT) & Speedtest Bufferbloat |
+| Monitor Ao Vivo — Grid Modular & Multi-Protocolo | NOC Studio Pro — 12 Temas & Personalização ao Vivo |
 | :---: | :---: |
-| ![Monitor Modular](docs/screenshots/monitor-modular.png) | ![Gaming e Speedtest](docs/screenshots/gaming-nat-speedtest.png) |
-| *Drag-and-Drop, cards 1x/2x, Pin, Tabela NOC com sparklines, ICMP/TCPing/HTTP, SLA % e Nota Gamer.* | *Detecção real de NAT via STUN UDP, Matriz de 12 servidores FPS/Cloud e Speedtest com nota A+–F.* |
+| ![Monitor Modular](docs/screenshots/monitor-modular.png) | ![NOC Studio Pro Temas](docs/screenshots/noc-studio-themes.png) |
+| *Drag-and-Drop, cards 1x/2x, Pin, Tabela NOC com sparklines, ICMP/TCPing/HTTP, SLA % e Nota Gamer.* | *Drawer translúcido com 12 temas curados (OLED True Black), Accent Override, 4 superfícies e Backup `.json`.* |
+
+<details>
+<summary><b>🖼️ Ver galeria completa de telas (todas as 15 capturas)</b></summary>
+
+<br />
+
+| Central Gaming & Cloud (STUN UDP NAT + Matriz) | Velocidade & Diagnóstico de Bufferbloat |
+| :---: | :---: |
+| ![Gaming & STUN NAT](docs/screenshots/gaming-nat.png) | ![Speedtest & Bufferbloat](docs/screenshots/speedtest-bufferbloat.png) |
+| *Classificação real de NAT via STUN RFC 5389 (Cone/Estrito/CGNAT) e matriz paralela de 12 servidores.* | *Speedtest HTTP real com velocímetro, curva de velocidade vs latência sob carga e nota `A+` a `F`.* |
+
+| MTR Ao Vivo (My Traceroute em Tempo Real) | Tráfego da Interface & Conexões Ativas (`netstat`) |
+| :---: | :---: |
+| ![MTR Ao Vivo](docs/screenshots/mtr-live.png) | ![Tráfego e Conexões](docs/screenshots/traffic-connections.png) |
+| *Stream contínuo de saltos destacando gargalos e diferenciando perda real de ICMP rate-limit.* | *Throughput 1s (Modo Zero-Waste), seletor de interface e tabela `netstat -ano` com ações rápidas.* |
+
+| Mapa de Topologia Visual Interativo | Rede Local (LAN), Interfaces, ARP/OUI & WAN |
+| :---: | :---: |
+| ![Topologia Visual](docs/screenshots/topology-visual.png) | ![Rede Local LAN](docs/screenshots/lan-scanner.png) |
+| *Grafo interativo Este PC → Gateway → WAN → Alvos com latências ao vivo e inspeção por nó.* | *Interfaces Windows (`ipconfig`), scanner `/24`, identificação de fabricante MAC (OUI), WoL e WAN Tracker.* |
+
+| Suíte de Diagnóstico Completo (8 Módulos) | Watchlist de Serviços, Uptime & Validade SSL |
+| :---: | :---: |
+| ![Diagnóstico Completo](docs/screenshots/diagnostics-suite.png) | ![Watchlist e SSL](docs/screenshots/watchlist-ssl.png) |
+| *DNS Benchmark, DoH Hijacking, SPF/DMARC, Port Scan TCP, WHOIS/BGP, Dual-Stack IPv6, MTU e SSL.* | *Monitoramento contínuo de URLs críticas, histórico visual de uptime e alerta de expiração TLS.* |
+
+| Console NOC Interativo (Whitelisted) | Canivete Suíço de Redes (IPv4/IPv6 & OUI) |
+| :---: | :---: |
+| ![Console NOC](docs/screenshots/console-noc.png) | ![Ferramentas de Rede](docs/screenshots/tools-suite.png) |
+| *Terminal integrado seguro com comandos whitelisted, destaque de IPs/ms e chips de execução rápida.* | *Calculadoras CIDR/VLSM IPv4 e IPv6 (RFC 5952), conversor IP, consulta OUI e tempo de transferência.* |
+
+| Histórico Local Persistido (SQLite) |
+| :---: |
+| ![Histórico SQLite](docs/screenshots/history-sqlite.png) |
+| *Consulta, reabertura e exportação (`.md`, `.json`, PDF) de todos os diagnósticos armazenados no `diagnostics.db`.* |
+
+</details>
 
 ---
 
