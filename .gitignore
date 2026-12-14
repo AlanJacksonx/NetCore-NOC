@@ -1,0 +1,32 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+.venv/
+venv/
+backend/.venv/
+
+# SQLite Local
+diagnostics.db
+backend/diagnostics.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Variáveis de ambiente & Segredos
+.env
+.env.*
+
+# IDE / Sistema Operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
