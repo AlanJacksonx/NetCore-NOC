@@ -169,6 +169,40 @@ async def init_db() -> None:
         await db.execute(
             "CREATE INDEX IF NOT EXISTS idx_wan_history_checked_at ON wan_history (checked_at DESC)"
         )
+
+        # v7.0: Sentinel SOC — Eventos de Segurança & Anomalias
+        await db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS security_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category TEXT NOT NULL,
+                severity TEXT NOT NULL,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL,
+                source_ip TEXT,
+                source_mac TEXT,
+                z_score REAL,
+                created_at TEXT NOT NULL,
+                acknowledged INTEGER NOT NULL DEFAULT 0
+            )
+            """
+        )
+        await db.execute(
+            "CREATE INDEX IF NOT EXISTS idx_security_events_created_at ON security_events (created_at DESC)"
+        )
+
+        # v7.0: Rogue Device Guard — Dispositivos Confiáveis da LAN
+        await db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS trusted_devices (
+                mac TEXT PRIMARY KEY,
+                nickname TEXT NOT NULL,
+                ip TEXT,
+                vendor TEXT,
+                added_at TEXT NOT NULL
+            )
+            """
+        )
         await db.commit()
 
 
@@ -623,3 +657,108 @@ async def list_wan_history(limit: int = 50) -> list[dict[str, Any]]:
                 d["changed"] = bool(d["changed"])
                 out.append(d)
             return out
+
+
+# ---------------------------------------------------------------------------
+# Sentinel SOC — Security Events & Trusted Devices (v7.0)
+# ---------------------------------------------------------------------------
+
+async def create_security_event(
+    category: str,
+    severity: str,
+    title: str,
+    description: str,
+    source_ip: Optional[str] = None,
+    source_mac: Optional[str] = None,
+    z_score: Optional[float] = None,
+) -> dict[str, Any]:
+    now_iso = datetime.now(timezone.utc).astimezone().isoformat()
+    async with aiosqlite.connect(DB_PATH) as db:
+        cursor = await db.execute(
+            """
+            INSERT INTO security_events (
+                category, severity, title, description, source_ip, source_mac, z_score, created_at, acknowledged
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)
+            """,
+            (category, severity, title, description, source_ip, source_mac, z_score, now_iso),
+        )
+        await db.commit()
+        eid = int(cursor.lastrowid)
+    return {
+        "id": eid,
+        "category": category,
+        "severity": severity,
+        "title": title,
+        "description": description,
+        "source_ip": source_ip,
+        "source_mac": source_mac,
+        "z_score": z_score,
+        "created_at": now_iso,
+        "acknowledged": False,
+    }
+
+
+async def list_security_events(
+    severity: Optional[str] = None,
+    limit: int = 100,
+) -> list[dict[str, Any]]:
+    query = "SELECT * FROM security_events WHERE 1=1"
+    params: list[Any] = []
+    if severity and severity.lower() != "all":
+        query += " AND LOWER(severity) = ?"
+        params.append(severity.lower())
+    query += " ORDER BY id DESC LIMIT ?"
+    params.append(limit)
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute(query, params) as cur:
+            rows = await cur.fetchall()
+            out = []
+            for r in rows:
+                d = dict(r)
+                d["acknowledged"] = bool(d["acknowledged"])
+                out.append(d)
+            return out
+
+
+async def clear_security_events() -> None:
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("DELETE FROM security_events")
+        await db.commit()
+
+
+async def list_trusted_devices() -> list[dict[str, Any]]:
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute("SELECT * FROM trusted_devices ORDER BY added_at DESC") as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def upsert_trusted_device(
+    mac: str,
+    nickname: str,
+    ip: Optional[str] = None,
+    vendor: Optional[str] = None,
+) -> dict[str, Any]:
+    now_iso = datetime.now(timezone.utc).astimezone().isoformat()
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            """
+            INSERT INTO trusted_devices (mac, nickname, ip, vendor, added_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(mac) DO UPDATE SET
+                nickname = excluded.nickname,
+                ip = COALESCE(excluded.ip, trusted_devices.ip),
+                vendor = COALESCE(excluded.vendor, trusted_devices.vendor)
+            """,
+            (mac, nickname.strip() or mac, ip, vendor, now_iso),
+        )
+        await db.commit()
+    return {"mac": mac, "nickname": nickname, "ip": ip, "vendor": vendor, "added_at": now_iso}
+
+
+async def delete_trusted_device(mac: str) -> bool:
+    async with aiosqlite.connect(DB_PATH) as db:
+        cursor = await db.execute("DELETE FROM trusted_devices WHERE mac = ?", (mac,))
+        await db.commit()
+        return cursor.rowcount > 0

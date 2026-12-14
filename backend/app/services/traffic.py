@@ -8,6 +8,7 @@ from typing import Optional
 import psutil
 from fastapi import WebSocket
 
+from app.services.anomaly import anomaly_engine
 from app.services.network_utils import CREATE_NO_WINDOW, IS_WINDOWS, decode_windows_output
 
 # Estado leve compartilhado para snapshot REST (Zero-Waste para barra inferior)
@@ -224,6 +225,8 @@ async def run_traffic_websocket_session(websocket: WebSocket, interface: str = "
 
             prev = curr
             prev_time = now
+
+            await anomaly_engine.observe_traffic(rx_mbps, tx_mbps)
 
             await websocket.send_json(
                 {

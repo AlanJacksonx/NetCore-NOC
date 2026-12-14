@@ -8,6 +8,7 @@ import {
   ChevronRight,
   RefreshCw,
   Search,
+  ShieldBan,
   Stethoscope,
   Wifi,
   WifiOff,
@@ -47,6 +48,7 @@ export interface TrafficTick {
 interface TrafficViewProps {
   onInspectRemoteIp: (ip: string) => void;
   onMonitorRemoteIp: (ip: string, label?: string) => void;
+  onBlockRemoteIp?: (ip: string) => void;
   onNotify: (type: "success" | "error" | "info", text: string) => void;
 }
 
@@ -55,6 +57,7 @@ const PAGE_SIZE = 50;
 export const TrafficView: React.FC<TrafficViewProps> = ({
   onInspectRemoteIp,
   onMonitorRemoteIp,
+  onBlockRemoteIp,
   onNotify,
 }) => {
   const [interfaces, setInterfaces] = useState<string[]>(["ALL"]);
@@ -413,6 +416,17 @@ export const TrafficView: React.FC<TrafficViewProps> = ({
                           <Stethoscope className="h-3 w-3" />
                           Diagnosticar
                         </button>
+                        {onBlockRemoteIp && (
+                          <button
+                            type="button"
+                            onClick={() => onBlockRemoteIp(c.remote_ip)}
+                            title="Gerar regra de bloqueio de Firewall para este IP"
+                            className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/15 px-2 py-1 text-[11px] font-sans font-medium text-rose-200 hover:bg-rose-500/25"
+                          >
+                            <ShieldBan className="h-3 w-3" />
+                            Bloquear
+                          </button>
+                        )}
                       </div>
                     ) : (
                       <span className="text-slate-600">—</span>

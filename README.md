@@ -1,11 +1,11 @@
 <div align="center">
 
-# NetCore NOC — Titan Modular & Gaming Edition
+# NetCore NOC — Sentinel SOC & Anomaly Defense Edition
 
-### Central Full-Stack de Diagnóstico, Telemetria, Monitoramento Multi-Protocolo e Análise Gaming em Tempo Real via WebSockets — 100% compatível com Windows sem privilégios de Administrador.
+### Plataforma Full-Stack de Monitoramento NOC, Defesa Ativa SOC, Detecção Estatística de Anomalias e Performance Gaming em Tempo Real via WebSockets — 100% compatível com Windows sem privilégios de Administrador.
 
 <p>
-  <img src="https://img.shields.io/badge/Version-6.0.0-00e5ff?style=for-the-badge&logo=semanticrelease&logoColor=000000" alt="Version 6.0.0" />
+  <img src="https://img.shields.io/badge/Version-7.0.0-00e5ff?style=for-the-badge&logo=semanticrelease&logoColor=000000" alt="Version 7.0.0" />
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/FastAPI-Async-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/React-18-0b1120?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18" />
@@ -13,8 +13,8 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-3-0b1120?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/WebSockets-Real--Time-10b981?style=for-the-badge&logo=socketdotio&logoColor=white" alt="WebSockets" />
   <img src="https://img.shields.io/badge/SQLite-aiosqlite-0f172a?style=for-the-badge&logo=sqlite&logoColor=38BDF8" alt="SQLite" />
-  <img src="https://img.shields.io/badge/API_Routes-54-a855f7?style=for-the-badge&logo=openapiinitiative&logoColor=white" alt="54 API Routes" />
-  <img src="https://img.shields.io/badge/OLED-Ready_%23000000-000000?style=for-the-badge&logo=displaylink&logoColor=22d3ee" alt="OLED Ready" />
+  <img src="https://img.shields.io/badge/SOC_%26_Z--Score-DEFCON_1--5-ef4444?style=for-the-badge&logo=hackthebox&logoColor=white" alt="SOC & Z-Score" />
+  <img src="https://img.shields.io/badge/12_Themes_+_OLED-%23000000-000000?style=for-the-badge&logo=displaylink&logoColor=22d3ee" alt="12 Themes + OLED" />
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="License MIT" />
 </p>
 
@@ -22,6 +22,7 @@
   <a href="#visao-geral">Visão Geral</a> •
   <a href="#preview">Preview</a> •
   <a href="#arquitetura">Arquitetura</a> •
+  <a href="#seguranca--soc">Segurança & SOC</a> •
   <a href="#funcionalidades">Funcionalidades</a> •
   <a href="#noc-studio--temas">NOC Studio & Temas</a> •
   <a href="#instalacao">Instalação</a> •
@@ -35,24 +36,26 @@
 <a id="visao-geral"></a>
 ## Visão Geral
 
-O **NetCore NOC** é uma suíte corporativa e gamer de observabilidade e diagnóstico de rede projetada para rodar localmente no **Windows 10/11 (PowerShell)** sem exigir privilégios elevados de Administrador. Ele combina um motor assíncrono em **FastAPI + asyncio** com um dashboard modular de **60 FPS** em **React + TypeScript + Tailwind + Recharts**, oferecendo desde monitoramento multi-protocolo ilimitado (`ICMP`, `TCPing` e `HTTP/HTTPS`) até detecção real de **NAT via STUN UDP (RFC 5389)**, **Speedtest com Bufferbloat**, **MTR Ao Vivo**, **Scanner LAN/ARP/OUI/WoL**, **Auditoria DNS/DoH/SPF/DMARC**, **Dual-Stack IPv4 vs IPv6** e **10 temas profissionais** incluindo **OLED True Black (`#000000`)**.
+O **NetCore NOC v7.0 — Sentinel SOC & Anomaly Defense Edition** é uma plataforma unificada de **NOC (Network Operations Center)**, **SOC (Security Operations Center)** e **análise competitiva de redes/games**, projetada para operar nativamente no **Windows 10/11 (PowerShell)** sem exigir privilégios elevados de Administrador.
+
+Combinando um backend assíncrono de alta performance (**FastAPI + asyncio + 60 rotas + SQLite**) com um frontend modular de **60 FPS** (**React 18 + TypeScript + Tailwind CSS + Recharts**), o sistema oferece desde monitoramento multi-protocolo arrastável (`ICMP`, `TCPing`, `HTTP/HTTPS`) até detecção real de **ARP Spoofing/MITM**, **Rogue Device Guard**, **Auditoria do Firewall Windows**, **Motor Estatístico Z-Score com nível DEFCON (1–5)**, **NAT via STUN UDP (RFC 5389)**, **Speedtest com Bufferbloat**, **MTR Ao Vivo** e **12 temas profissionais** incluindo **OLED True Black (`#000000`)**.
 
 ---
 
 <a id="preview"></a>
 ## Preview
 
-> Coloque os screenshots do seu ambiente na pasta [`docs/screenshots/`](docs/screenshots/) com os nomes abaixo para exibição automática no GitHub.
+> Adicione seus prints na pasta [`docs/screenshots/`](docs/screenshots/) com os nomes abaixo para exibição automática no GitHub.
 
-| Visão Geral Executiva (OLED True Black) | Monitor Ao Vivo — Grid Modular & Multi-Protocolo |
+| Visão Geral Executiva (OLED True Black) | Sentinel SOC — Radar DEFCON & Defesa Ativa |
 | :---: | :---: |
-| ![Visão Geral OLED](docs/screenshots/overview-oled.png) | ![Monitor Modular](docs/screenshots/monitor-modular.png) |
-| *Score de Saúde (0–100), MOS Score VoIP/Games, Throughput, WAN Tracker e KPIs arrastáveis.* | *Drag-and-Drop, cards 1x/2x, Pin, Tabela NOC com sparklines, ICMP/TCPing/HTTP e SLA %.* |
+| ![Visão Geral OLED](docs/screenshots/overview-oled.png) | ![Sentinel SOC Radar](docs/screenshots/sentinel-soc-radar.png) |
+| *Score de Saúde (0–100), MOS Score VoIP/Games, Throughput, WAN Tracker e KPIs arrastáveis.* | *Radar Scanner SVG animado, ARP/MITM Watch, Rogue Guard, Firewall Windows e Anomalias Z-Score.* |
 
-| Central Gaming (STUN NAT) & Speedtest Bufferbloat | Topologia Visual & NOC Studio Pro (10 Temas) |
+| Monitor Ao Vivo — Grid Modular & Multi-Protocolo | Central Gaming (STUN NAT) & Speedtest Bufferbloat |
 | :---: | :---: |
-| ![Gaming e Speedtest](docs/screenshots/gaming-nat-speedtest.png) | ![Topologia e Temas](docs/screenshots/topology-themes.png) |
-| *Detecção real de NAT via STUN UDP, Matriz de 12 servidores FPS/Cloud e Speedtest com nota A+–F.* | *Mapa SVG interativo com pulsos de latência e Drawer translúcido NOC Studio Pro ao vivo.* |
+| ![Monitor Modular](docs/screenshots/monitor-modular.png) | ![Gaming e Speedtest](docs/screenshots/gaming-nat-speedtest.png) |
+| *Drag-and-Drop, cards 1x/2x, Pin, Tabela NOC com sparklines, ICMP/TCPing/HTTP, SLA % e Nota Gamer.* | *Detecção real de NAT via STUN UDP, Matriz de 12 servidores FPS/Cloud e Speedtest com nota A+–F.* |
 
 ---
 
@@ -62,14 +65,14 @@ O **NetCore NOC** é uma suíte corporativa e gamer de observabilidade e diagnó
 ```mermaid
 flowchart LR
     subgraph FE["Frontend — React 18 + TypeScript + Vite + Recharts"]
-        UI["Workspace Modular 60 FPS\n(13 Abas + Drag-and-Drop + NOC Studio Pro)"]
-        WSClient["ResilientWebSocket\n(Exponential Backoff 1s→30s + Fallback)"]
-        RESTClient["HTTP Client\n(GZip + Polling Zero-Waste 4s)"]
+        UI["Workspace Modular 60 FPS\n(14 Abas + Drag-and-Drop + NOC Studio Pro + HUD DEFCON)"]
+        WSClient["ResilientWebSocket\n(Exponential Backoff 1s→30s + Conexão Direta Local)"]
+        RESTClient["HTTP Client\n(GZip + Polling Zero-Waste)"]
         UI --> WSClient
         UI --> RESTClient
     end
 
-    subgraph BE["Backend — FastAPI Async (54 Rotas) + Uvicorn"]
+    subgraph BE["Backend — FastAPI Async (60 Rotas) + Uvicorn"]
         GW["GZipMiddleware + CORS + TTLCache\n(WHOIS / OUI / rDNS)"]
         SEM["asyncio.Semaphore(30)\nExecução Assíncrona Windows PT-BR/EN-US"]
         WSClient <-->|"WS /ws/monitor · /ws/mtr · /ws/speedtest · /ws/traffic"| GW
@@ -77,12 +80,14 @@ flowchart LR
         GW --> SEM
     end
 
-    subgraph ENGINES["Motores de Rede (Sem Privilégios de Admin)"]
-        M1["Monitor Multi-Protocolo\nICMP · TCPing · HTTP · MOS · Gamer"]
+    subgraph ENGINES["Motores de Rede & Defesa (Sem Privilégios de Admin)"]
+        M0["Sentinel SOC & Z-Score\nARP/MITM · Rogue Guard · Firewall Audit · DEFCON 1–5"]
+        M1["Monitor Multi-Protocolo\nICMP · TCPing · HTTP · MOS · SLA · Nota Gamer"]
         M2["MTR Ao Vivo & Speedtest\nBufferbloat A+–F · Fallbacks HTTP"]
         M3["Gaming & IPv6\nSTUN UDP NAT · Dual-Stack IPv4/IPv6"]
         M4["LAN & WAN\nipconfig · ARP · OUI · WoL · WAN Tracker"]
         M5["Diagnóstico & Segurança\nDoH Hijack · 6x DNS · SPF/DMARC · MTU · BGP · Netstat"]
+        SEM --> M0
         SEM --> M1
         SEM --> M2
         SEM --> M3
@@ -90,83 +95,73 @@ flowchart LR
         SEM --> M5
     end
 
-    DB[("SQLite Assíncrono\n(diagnostics.db via aiosqlite)\ndiagnostics · monitor_targets\nincidents · alert_rules\nwatchlist · wan_history")]
+    DB[("SQLite Assíncrono (diagnostics.db via aiosqlite)\ndiagnostics · monitor_targets · incidents · alert_rules\nwatchlist · wan_history · security_events · trusted_devices")]
     BE <--> DB
 ```
 
 ---
 
+<a id="seguranca--soc"></a>
+## Destaque Especial: Sentinel SOC & Detecção de Anomalias (v7.0)
+
+A nova aba **Segurança & SOC** transforma o NetCore NOC em uma central de defesa ativa para redes domésticas, escritórios e ambientes corporativos:
+
+- **Detector Real de ARP Spoofing / MITM (`/api/soc/arp-watch`):** Monitora a tabela ARP (`arp -a`) e o MAC Address do **Gateway Padrão**, alertando imediatamente em caso de **troca súbita do MAC do Gateway** ou **MAC duplicado respondendo por múltiplos IPs** na mesma sub-rede.
+- **Rogue Device Guard — Intrusos na LAN (`/api/soc/trusted-devices`):** Permite cadastrar dispositivos conhecidos como **Confiáveis** (persistidos na tabela SQLite `trusted_devices`). Qualquer MAC desconhecido na LAN é sinalizado como **Não Autorizado** com fabricante (OUI), IP e botões de 1 clique para **Confiar** ou **Investigar (Port Scan)**.
+- **Auditoria Local & Firewall do Windows (`/api/soc/audit`):** Verifica em modo somente-leitura (sem Admin) os perfis **Domínio, Privado e Público** do Windows Defender Firewall (`netsh advfirewall`), cruza `netstat -ano` contra portas de alto risco expostas em `0.0.0.0`/`::` (`FTP`, `Telnet`, `RPC`, `SMB`, `RDP`, `VNC`, `Winbox`, `MySQL`, `PostgreSQL`), detecta padrões de **Flood / Port Scan (`SYN_SENT`)** e calcula uma **Nota de Postura (0–100)** com checklist acionável.
+- **Mitigação em 1 Clique (Firewall Command Generator):** Botão **Bloquear IP** disponível no SOC e em *Tráfego & Conexões*, gerando comandos prontos para copiar para **Windows Firewall (PowerShell Admin)**, **MikroTik RouterOS**, **Linux UFW** e **iptables**.
+- **Motor Estatístico Z-Score & Nível Global DEFCON (5 a 1):** Linha de base móvel ($\mu$ e $\sigma$) monitorando latência, burst loss e picos de upload; dispara alertas de anomalia quando **`Z-Score > 2.8`**, atualizando o **Badge DEFCON clicável** no topo, o **Radar Scanner SVG Animado** e a linha **Threat Pulse HUD** em DEFCON 1/2.
+
+---
+
 <a id="funcionalidades"></a>
-## Funcionalidades (v6.0 — Titan Modular & Gaming Edition)
+## Catálogo Completo de Funcionalidades (v1.0 → v7.0)
 
 | Módulo | Destaques Técnicos |
 | :--- | :--- |
-| **Visão Geral Executiva** | Score de Saúde da Rede (`0–100`), **MOS Score** global, Throughput `↓/↑`, IP Público + NAT/CGNAT, Próximo SSL a vencer, Últimos 5 Incidentes, WAN Tracker e KPIs arrastáveis. |
-| **Monitor Ao Vivo Modular** | Drag-and-Drop (`GripVertical`), redimensionamento `1x/2x`, Pin, Modal Foco, **3 modos** (*Grid*, *Tabela NOC com Sparklines*, *Mini-Tiles*), janela `30s/60s/5min`, **ICMP + TCPing + HTTP**, Bulk Add, Comparador Multi-Alvo, **SLA %**, **MOS** e **Nota Gamer (`S–D`)**. |
+| **Visão Geral Executiva** | Score de Saúde (`0–100`), **MOS Score** global, Throughput `↓/↑`, IP Público + NAT/CGNAT, Próximo SSL a vencer, Últimos 5 Incidentes, WAN Tracker e 6 KPIs arrastáveis. |
+| **Segurança & SOC (v7.0)** | Radar Scanner SVG, ARP Spoofing/MITM Watch, Rogue Device Guard, Auditoria Firewall + Portas de Risco (0–100), Motor Z-Score, **DEFCON 1–5**, Feed SOC filtrável + Exportação `.md`/`.json` e **Bloquear IP** (PS/MikroTik/UFW). |
+| **Monitor Ao Vivo Modular** | Drag-and-Drop (`GripVertical`), `1x/2x`, Pin, Modal Foco, **3 modos** (*Grid*, *Tabela NOC com Sparklines*, *Mini-Tiles*), janela `30s/60s/5min`, **ICMP + TCPing + HTTP**, Bulk Add, Comparador Multi-Alvo, **SLA %**, **MOS** e **Nota Gamer (`S–D`)**. |
 | **Gaming & Cloud Pro** | **Detector Real de NAT via STUN UDP (RFC 5389)**, Matriz de 12 servidores (*FPS/Competitivo*, *Consoles*, *Cloud BR*) com Lag Spikes e Burst Loss + **Verificador de Portas Gamer**. |
-| **Speedtest & Bufferbloat** | Streaming HTTP assíncrono com múltiplos servidores de fallback, mini-log em tempo real, medição paralela Idle/DL/UL e nota de Bufferbloat (`A+` a `F`). |
-| **MTR Ao Vivo (WebSocket)** | Descoberta de saltos (`tracert`) + pings paralelos a cada 1s com diferenciação automática entre **perda real** vs **ICMP rate-limit**. |
+| **Speedtest & Bufferbloat** | Streaming HTTP assíncrono com múltiplos servidores de fallback, mini-log em tempo real, latência Idle/DL/UL e nota de Bufferbloat (`A+` a `F`). |
+| **MTR Ao Vivo (WebSocket)** | Traceroute contínuo a cada 1s distinguindo automaticamente **perda real** vs **ICMP rate-limit**. |
 | **Diagnóstico Completo** | **11 módulos em paralelo**: Ping, DNS Benchmark, **DNS Hijacking (DoH)**, **Propagação 6x DNS + SPF/DMARC/MX**, **Dual-Stack IPv4 vs IPv6**, Port Scan TCP, **WHOIS + BGP/RIR**, HTTP/SSL, **Path MTU Discovery**, Segurança HTTP e Traceroute + Exportação `.md`, `.json` e PDF. |
-| **Tráfego & Conexões** | Modo *Zero-Waste* por interface (`psutil`), gráfico RX/TX ao vivo, tabela `netstat -ano` paginada com nome do processo e atalhos **Monitorar IP** / **Diagnosticar**. |
-| **Rede Local (LAN) & WAN** | Parse `ipconfig /all` (PT-BR/EN-US), Scanner `/24` + `arp -a` + rDNS + Dicionário OUI, **Wake-on-LAN (UDP porta 9)** e **Histórico de Troca de IP Público (WAN Tracker)**. |
-| **Topologia, Watchlist & Console** | Mapa SVG interativo com zoom/pan, **Watchlist & SSL** estilo Statuspage, **Console NOC whitelisted** (`noc@netcore:~$`), **Calculadora IPv4 CIDR/VLSM + IPv6 (RFC 5952)**, Alertas/Incidentes, Som Web Audio, **Modo TV** e **Command Palette (`Ctrl+K`)**. |
+| **Tráfego, LAN & WAN** | Throughput por interface (*Zero-Waste*), tabela `netstat -ano` paginada com processos e **Bloquear IP**, `ipconfig /all`, Scanner `/24` + ARP + OUI, **Wake-on-LAN** e **WAN Tracker**. |
+| **Topologia, Watchlist & Console** | Mapa SVG interativo, **Watchlist & SSL** estilo Statuspage, **Console NOC whitelisted**, Calculadoras **IPv4 (CIDR/VLSM)** e **IPv6 (RFC 5952)**, Alertas/Incidentes, Som Web Audio, **Modo TV** e **Command Palette (`Ctrl+K`)**. |
 
 <details>
 <summary><strong>1. Grid Modular Arrastável & Monitoramento Multi-Protocolo (60 FPS)</strong></summary>
 
-- **Workspace Dinâmico:** Reordene cards livremente com Drag-and-Drop nativo otimizado, alterne entre tamanho **1x** e **2x**, fixe alvos críticos no topo (**Pin**), abra qualquer alvo no **Modal Foco** e salve tudo automaticamente no `localStorage` (com botão **Resetar Layout**).
-- **3 Modos de Visualização:** *Grid Modular* (`React.memo`), *Tabela NOC Ultra-Compacta* (com sparklines SVG inline para monitorar 20–50 alvos sem queda de FPS) e *Mini-Tiles* (painel estilo LEDs).
-- **Multi-Protocolo Persistido no SQLite:** Escolha entre **ICMP Ping**, **TCPing** (handshake TCP em porta customizada como `443`, `27015`, `8291` para hosts que bloqueiam ICMP) ou **HTTP/HTTPS** (status code + TTFB), com grupos/tags, intervalos individuais (`1s`, `2s`, `5s`) e **Importação em Lote (Bulk Add)**.
-- **Analytics Avançados:** Cálculo em tempo real de **SLA (%)**, **MOS Score (ITU-T G.107 E-Model)**, **Lag Spikes**, **Burst Loss**, **Nota Gamer (`S–D`)**, **Comparador Multi-Alvo** (2 a 5 curvas sobrepostas) e exportação de relatório SLA em `.md` e `.json`.
+- **Workspace Dinâmico:** Drag-and-Drop de cards no Monitor Ao Vivo e nos KPIs da Visão Geral, redimensionamento `1x/2x`, **Pin**, **Modal Foco** e persistência em `localStorage` (com botão **Resetar Layout**).
+- **3 Modos de Visualização:** *Grid Modular* (`React.memo`), *Tabela NOC Ultra-Compacta* (sparklines SVG inline para 20–50 alvos a 60 FPS) e *Mini-Tiles* (painel estilo LEDs).
+- **Multi-Protocolo Persistido no SQLite:** **ICMP Ping**, **TCPing** (handshake TCP em porta customizada) e **HTTP/HTTPS** (status + TTFB), com grupos/tags, intervalos individuais (`1s/2s/5s`), **Bulk Add**, **MOS Score (ITU-T G.107)**, **SLA (%)**, **Lag Spikes**, **Burst Loss**, **Nota Gamer (`S–D`)** e **Comparador Multi-Alvo**.
 
 </details>
 
 <details>
-<summary><strong>2. Central Gaming & Performance Competitiva</strong></summary>
+<summary><strong>2. Central Gaming, Speedtest Bufferbloat & MTR Ao Vivo</strong></summary>
 
-- **Detector Real de Tipo de NAT (STUN UDP):** Executa Binding Requests RFC 5389 em `stun.l.google.com:19302` e `stun.cloudflare.com:3478` pela mesma porta UDP local para identificar **NAT Aberto**, **NAT Moderado (Cone NAT)**, **NAT Estrito (Simétrico)** e **CGNAT**, detalhando o impacto em matchmaking, party/voz e P2P.
-- **Matriz Competitiva (12 Servidores):** Classifica em paralelo **FPS / Competitivo** (Valve/CS2 SP, Riot/Valorant/LoL, Fortnite/AWS SP, Apex/EA), **Consoles & Plataformas** (PSN, Xbox Live, Steam, Discord Voice BR) e **Cloud BR** (AWS São Paulo, Google Cloud SP, Azure Brazil, Cloudflare), com atalhos de 1 clique para **Fixar no Monitor** ou **Rodar MTR**.
-- **Verificador de Portas Gamer:** Presets prontos para Steam/CS2, PSN, Xbox Live, Minecraft, FiveM/GTA RP e Assetto Corsa.
-
-</details>
-
-<details>
-<summary><strong>3. Speedtest + Bufferbloat & MTR Ao Vivo</strong></summary>
-
-- **Speedtest Real (`/ws/speedtest`):** Streaming HTTP assíncrono (Cloudflare Speed com fallbacks OVH, Hetzner, GitHub, Postman Echo e HTTPBin), mini-log de etapas em tempo real, velocímetro SVG animado, latência Idle / Download / Upload e nota de **Bufferbloat (`A+` a `F`)**.
-- **MTR Ao Vivo (`/ws/mtr`):** Descobre saltos (`tracert -d -h 25 -w 800`), dispara pings paralelos a cada 1s para todos os saltos e distingue automaticamente **perda real de pacotes** vs **ICMP rate-limit** em roteadores intermediários.
+- **STUN UDP NAT Test (RFC 5389):** Detecta **NAT Aberto**, **Moderado (Cone)**, **Estrito (Simétrico)** e **CGNAT** via `stun.l.google.com:19302` e `stun.cloudflare.com:3478`.
+- **Matriz Gaming & Cloud (12 Servidores) + Portas Gamer:** Presets FPS/Competitivo, Consoles/Plataformas e Cloud BR + verificação TCP para Steam/CS2, PSN, Xbox, Minecraft, FiveM e Assetto Corsa.
+- **Speedtest + Bufferbloat (`/ws/speedtest`):** Streaming HTTP com fallbacks automáticos, mini-log ao vivo, latência Idle/DL/UL e nota `A+` a `F`.
+- **MTR Ao Vivo (`/ws/mtr`):** Sondagem contínua de todos os saltos diferenciando **perda real** vs **ICMP rate-limit**.
 
 </details>
 
 <details>
-<summary><strong>4. Suíte de Diagnóstico Completo (11 Módulos Paralelos)</strong></summary>
+<summary><strong>3. Suíte de Diagnóstico Completo (11 Módulos) & Utilitários</strong></summary>
 
-- **Dual-Stack IPv4 vs IPv6:** Compara latência real de handshake TCP em `AF_INET` vs `AF_INET6`.
-- **Detector de DNS Hijacking (DoH):** Compara resolução DNS local com **Cloudflare DoH** (`1.1.1.1`) e **Google DoH** (`dns.google`) para alertar bloqueios, sinkholes ou interceptação.
-- **Propagação DNS (6 Resolvedores) & Auditoria de E-mail:** Consulta simultânea em Cloudflare, Google, Quad9, OpenDNS, AdGuard e Level3 + validação de **MX**, **SPF** e **DMARC** contra spoofing.
-- **Path MTU Discovery:** Busca binária ICMP com flag Don't Fragment (`ping -n 1 -f -l`) entre 1200 e 1500 bytes (identificando Ethernet 1500, PPPoE 1492 ou VPN/túnel).
-- **WHOIS + BGP / RIR:** IP resolvido, ASN, Organização, ISP, geolocalização, **Prefixo BGP anunciado** e **RIR** (LACNIC/ARIN/RIPE/APNIC) com cache TTL.
-- **Port Scan TCP, HTTP/SSL & Segurança HTTP:** Auditoria de `HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, TLS e alerta SSL `< 30` dias.
-- **Exportações:** Relatório técnico em **Markdown** (Copiar + Baixar `.md`), **JSON** e **Imprimir / PDF** (`@media print` limpo), além de histórico pesquisável em SQLite.
-
-</details>
-
-<details>
-<summary><strong>5. Tráfego Zero-Waste, Rede Local (LAN), Topologia, Watchlist, Console & Ferramentas</strong></summary>
-
-- **Tráfego & Conexões:** Throughput por interface específica via WebSocket apenas quando a aba está aberta (*Zero-Waste*) + tabela `netstat -ano` paginada com nome do processo e botões **Monitorar IP** e **Diagnosticar**.
-- **Rede Local (LAN) & WAN Tracker:** `ipconfig /all` (PT-BR/EN-US), IP Público Dual-Stack, Detector de NAT/CGNAT, Scanner `/24` + `arp -a` + rDNS + Dicionário OUI, **Wake-on-LAN (UDP 9)** e histórico de trocas de IP público salvo em `wan_history`.
-- **Topologia Visual Interativa:** Mapa SVG com zoom/arrastar conectando *Este PC → Gateway + Dispositivos LAN → WAN → Alvos Monitorados* com linhas animadas pela latência.
-- **Watchlist & SSL, Console NOC & Canivete Suíço:** Monitor de serviços com barras estilo Statuspage, terminal whitelisted (`ping`, `tracert`, `nslookup`, `whois`, `ipconfig`, `arp`, `netstat`, `route`), Calculadora **IPv4 (CIDR/VLSM + binário)** e **IPv6 (RFC 5952 + `/64`)**, Conversor IP, Consulta OUI, Tempo de Transferência, **Central de Alertas/Incidentes**, **Som NOC (Web Audio API)**, **Modo TV (Wallboard)** e **Command Palette (`Ctrl+K`)**.
+- **Dual-Stack IPv4 vs IPv6**, **DNS Hijacking (Cloudflare/Google DoH vs Local)**, **Propagação Global (6 resolvedores) + SPF/DMARC/MX**, **Path MTU Discovery (`ping -f -l`)**, **WHOIS + Prefixo BGP/RIR**, **Port Scan TCP** e **Segurança HTTP/SSL**.
+- **Topologia Visual SVG**, **Watchlist & SSL**, **Console NOC whitelisted** (`noc@netcore:~$`), **Calculadoras IPv4 CIDR/VLSM & IPv6 RFC 5952**, Conversor IP, Consulta OUI, Tempo de Transferência, **Modo TV (Wallboard)** e **`Ctrl+K`**.
 
 </details>
 
 ---
 
 <a id="noc-studio--temas"></a>
-## NOC Studio Pro — 10 Temas & Personalização Extrema
+## NOC Studio Pro — 12 Temas & Personalização Extrema
 
-O **NOC Studio Pro** abre em um **Drawer lateral translúcido** que permite visualizar todas as mudanças ao vivo por trás do painel. Todas as preferências (incluindo o layout drag-and-drop) são persistidas em `localStorage` e exportáveis em um único arquivo de **Backup/Restauração `.json`**.
+O **NOC Studio Pro** abre em um **Drawer lateral translúcido** com preview ao vivo do dashboard por trás, salvando tudo em `localStorage` e no **Backup/Restauração `.json`**.
 
 | # | Tema | Fundo | Paleta de Destaque | Perfil |
 | :-: | :--- | :---: | :--- | :--- |
@@ -179,9 +174,11 @@ O **NOC Studio Pro** abre em um **Drawer lateral translúcido** que permite visu
 | 7 | **Crimson SOC** | `#0c0a09` | Vermelho Tático / Laranja | Sala de operações de cibersegurança |
 | 8 | **Arctic Frost** | `#0b1120` | Azul Gelo / Índigo | Slate frio ultra-clean |
 | 9 | **Amber Mainframe** | `#090704` | Âmbar Retrô | Carvão escuro estilo mainframe |
-| 10 | **Nordic Slate** | `#1b212c` | Azul Polar / Verde Sálvia | Paleta Nord confortável para turnos longos |
+| 10 | **Nordic Slate** | `#1b212c` | Azul Polar / Verde Sálvia | Paleta Nord para turnos longos |
+| 11 | **Sentinel Stealth** *(Novo v7.0)* | `#030712` | Azul Tático / Aço Escovado | Preto fosco tático de defesa SOC |
+| 12 | **Biohazard SOC** *(Novo v7.0)* | `#000000` | Verde-Lima Radioativo / Âmbar | Preto absoluto de alto alerta |
 
-**Controles em Tempo Real:** Accent Override (Color Picker + 10 swatches) • 4 Estilos de Superfície (*Flat Técnico*, *OLED Hairline*, *Glassmorphism*, *Neon Glow*) • Escala de Fonte (`90%`, `100%`, `110%`) • 3 Estilos de Fonte Técnica • Raio das Bordas (`2px`, `6px`, `12px`) • Densidade (*Normal* vs *Compacta*) • Textura (*Nenhuma*, *Grid*, *Dot Matrix*, *Scanlines*) • **Sidebar Colapsável** • **Branding Customizável** • **Aba Inicial Padrão** • **Backup/Restauração `.json`**.
+**Controles em Tempo Real:** Accent Override (Color Picker + 10 swatches) • 4 Estilos de Superfície (*Flat Técnico*, *OLED Hairline*, *Glassmorphism*, *Neon Glow*) • Escala de Fonte (`90%`, `100%`, `110%`) • 3 Estilos de Fonte Técnica • Raio das Bordas (`2px`, `6px`, `12px`) • Densidade (*Normal* vs *Compacta*) • Textura (*Nenhuma*, *Grid*, *Dot Matrix*, *Scanlines*) • **Threat Pulse (Alerta Visual DEFCON 1/2)** • **Sidebar Colapsável** • **Branding Customizável** • **Backup/Restauração `.json`**.
 
 ---
 
@@ -202,13 +199,13 @@ cd NetCore-NOC
 ```
 
 O script [`start.ps1`](start.ps1) automatiza todo o ambiente:
-1. Encerra automaticamente qualquer processo antigo ocupando as portas `8000` ou `5173`.
+1. Encerra automaticamente processos antigos nas portas `8000` e `5173`.
 2. Cria `backend\.venv` e instala/sincroniza `backend\requirements.txt`.
-3. Executa `npm install` em `frontend\` caso `node_modules` ainda não exista.
-4. Inicia o Backend FastAPI e o Frontend Vite simultaneamente.
+3. Executa `npm install` em `frontend\` caso `node_modules` não exista.
+4. Sobe o Backend FastAPI, aguarda `/api/health` responder `ok` e inicia o Frontend Vite.
 
 ### Acessos Locais
-- **Interface NOC (Frontend):** `http://127.0.0.1:5173`
+- **Interface NOC/SOC (Frontend):** `http://127.0.0.1:5173`
 - **Documentação Interativa da API (Swagger / OpenAPI):** `http://127.0.0.1:8000/docs`
 
 ---
@@ -224,21 +221,19 @@ O script [`start.ps1`](start.ps1) automatiza todo o ambiente:
 | `WS /ws/speedtest?ping_target=1.1.1.1` | Speedtest DL/UL + latência sob carga + logs em tempo real + nota Bufferbloat (`A+`–`F`). |
 | `WS /ws/traffic?interface=ALL` | Throughput em tempo real (RX/TX KB/s, Mbps, pkt/s) por interface (*Modo Zero-Waste*). |
 
-### Principais Endpoints REST (`54 rotas`)
+### Principais Endpoints REST (`60 rotas`)
 | Método & Rota | Descrição |
 | :--- | :--- |
-| `GET /api/health` | Status do serviço, versão (`6.0.0`) e lista de rotas registradas. |
+| `GET /api/health` | Status do serviço, versão (`7.0.0`) e lista de rotas registradas. |
+| `GET /api/soc/arp-watch` · `audit` · `anomalies` | Detector ARP/MITM, Auditoria Firewall/Portas (0–100) e cálculo DEFCON 1–5 + Z-Score. |
+| `GET/POST/DELETE /api/soc/trusted-devices` | Gerenciamento do Rogue Device Guard (dispositivos confiáveis da LAN no SQLite). |
 | `POST /api/monitor/targets` / `.../bulk` | Adiciona alvos individuais (ICMP/TCP/HTTP) ou em lote persistidos no SQLite. |
-| `POST /api/gaming/nat-test` | Teste real de tipo de NAT e CGNAT via STUN UDP (RFC 5389). |
-| `POST /api/diagnostics/cloud-games` | Matriz paralela de 12 servidores FPS, Consoles e Cloud BR. |
-| `POST /api/diagnostics/dual-stack` | Compara conectividade e latência real IPv4 vs IPv6. |
-| `POST /api/diagnostics/dns-hijack` | Compara DNS local com Cloudflare DoH e Google DoH. |
-| `POST /api/diagnostics/dns-audit` | Propagação em 6 resolvedores globais + auditoria MX / SPF / DMARC. |
-| `POST /api/diagnostics/mtu` / `http-security` | Path MTU Discovery (`ping -f -l`) e auditoria de cabeçalhos HTTP/SSL. |
+| `POST /api/gaming/nat-test` · `.../cloud-games` | Teste real de NAT via STUN UDP (RFC 5389) e Matriz de 12 servidores FPS/Cloud. |
+| `POST /api/diagnostics/dual-stack` · `dns-hijack` · `dns-audit` | IPv4 vs IPv6, DoH Hijacking e Propagação 6x DNS + SPF/DMARC/MX. |
+| `POST /api/diagnostics/mtu` · `http-security` | Path MTU Discovery (`ping -f -l`) e auditoria de cabeçalhos HTTP/SSL. |
 | `GET /api/lan/interfaces` · `POST /api/lan/scan` · `wol` | Interfaces locais, Scanner `/24` + ARP + OUI e Magic Packet Wake-on-LAN. |
-| `GET /api/wan/history` · `POST /api/wan/check` | Histórico automático de trocas de IP público (SQLite). |
-| `GET/POST /api/watchlist` · `POST /api/console/exec` | Watchlist de serviços/SSL e executor seguro whitelisted do Console NOC. |
-| `GET /api/config/export` · `POST /api/config/import` | Exportação e restauração portátil de perfil completo `.json`. |
+| `GET /api/wan/history` · `GET/POST /api/watchlist` | Histórico de trocas de IP público (SQLite) e Watchlist de serviços/SSL. |
+| `POST /api/console/exec` · `GET/POST /api/config/*` | Console NOC whitelisted e Backup/Restauração completa `.json`. |
 
 ---
 
@@ -248,10 +243,12 @@ O script [`start.ps1`](start.ps1) automatiza todo o ambiente:
 NetCore-NOC/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                 # FastAPI app (54 rotas, GZipMiddleware, Lifespan)
-│   │   ├── models.py               # Schemas Pydantic v6.0
-│   │   ├── database.py             # SQLite assíncrono (6 tabelas com migração segura)
+│   │   ├── main.py                 # FastAPI app (60 rotas, GZipMiddleware, Lifespan)
+│   │   ├── models.py               # Schemas Pydantic v7.0
+│   │   ├── database.py             # SQLite assíncrono (8 tabelas com migração segura)
 │   │   └── services/
+│   │       ├── anomaly.py          # Motor estatístico Z-Score (Latência, Burst Loss, Upload)
+│   │       ├── soc.py              # Sentinel SOC (ARP/MITM, Rogue Guard, Firewall, DEFCON)
 │   │       ├── cache.py            # Cache em memória com TTL (WHOIS, OUI, rDNS)
 │   │       ├── console.py          # Executor whitelisted seguro do Console NOC
 │   │       ├── diagnostics.py      # Ping, DNS, Port Scan, WHOIS+BGP, MTU, HTTP/SSL
@@ -269,12 +266,12 @@ NetCore-NOC/
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── App.tsx                 # Shell NOC, Sidebar colapsável, Ctrl+K, Status Bar
-│   │   ├── index.css               # Engine CSS Variables (10 temas + 4 superfícies)
-│   │   ├── components/             # 15 componentes modulares (Overview, LiveMonitor, Gaming...)
+│   │   ├── App.tsx                 # Shell NOC/SOC, Badge DEFCON, Threat Pulse, Ctrl+K
+│   │   ├── index.css               # Engine CSS Variables (12 temas + 4 superfícies + HUD)
+│   │   ├── components/             # 17 componentes modulares (SocSentinel, BlockIp, LiveMonitor...)
 │   │   ├── services/api.ts         # ResilientWebSocket (Backoff) + API client tipado
 │   │   ├── types/network.ts        # Tipos TypeScript sincronizados com Pydantic
-│   │   └── utils/                  # NOC Studio theme engine, Markdown/JSON export, Web Audio
+│   │   └── utils/                  # NOC Studio 12 temas, Markdown/JSON export, Web Audio
 │   ├── package.json
 │   └── vite.config.ts
 ├── docs/

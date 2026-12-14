@@ -51,6 +51,11 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+function isLocalViteDev(): boolean {
+  const host = window.location.hostname;
+  return (host === "127.0.0.1" || host === "localhost") && window.location.port === "5173";
+}
+
 function buildWsUrl(path: string, directBackend = false): string {
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
   const host = directBackend ? DIRECT_BACKEND_WS_HOST : window.location.host;
@@ -93,7 +98,8 @@ export class ResilientWebSocket {
     this.callbacks = callbacks;
     this.autoReconnect = options?.autoReconnect ?? false;
     this.maxRetries = options?.maxRetries ?? 5;
-    this.connect(false);
+    // Em dev local (Vite :5173), conecta direto no Uvicorn (:8000) evitando ECONNRESET no proxy WS
+    this.connect(isLocalViteDev());
   }
 
   private connect(directBackend: boolean): void {
@@ -132,10 +138,10 @@ export class ResilientWebSocket {
       if (this.closedByUser) return;
       this.ws = null;
 
-      // Se nunca abriu via proxy Vite, tenta 1 vez direto no backend 127.0.0.1:8000
-      if (!openedThisSocket && !directBackend && !this.triedDirectFallback) {
+      // Se nunca abriu, tenta 1 vez o caminho alternativo (proxy <-> direto)
+      if (!openedThisSocket && !this.triedDirectFallback) {
         this.triedDirectFallback = true;
-        this.connect(true);
+        this.connect(!directBackend);
         return;
       }
 
@@ -144,7 +150,7 @@ export class ResilientWebSocket {
         if (!this.openedAtLeastOnce) {
           const reason = evt.reason
             ? `${evt.reason} (código ${evt.code})`
-            : `Conexão WebSocket encerrada antes de iniciar (código ${evt.code}). Verifique se o backend v4.0 está rodando na porta 8000.`;
+            : `Conexão WebSocket encerrada antes de iniciar (código ${evt.code}). Verifique se o backend v7.0 está rodando na porta 8000.`;
           this.callbacks.onError?.(reason);
         }
         this.callbacks.onClose?.(evt);
@@ -165,7 +171,7 @@ export class ResilientWebSocket {
       this.retryCount += 1;
       this.triedDirectFallback = false;
       this.callbacks.onStatusChange?.("reconnecting");
-      this.retryTimer = window.setTimeout(() => this.connect(false), delayMs);
+      this.retryTimer = window.setTimeout(() => this.connect(isLocalViteDev()), delayMs);
     };
   }
 
@@ -174,7 +180,7 @@ export class ResilientWebSocket {
     this.retryCount = 0;
     this.triedDirectFallback = false;
     this.closeSocketOnly();
-    this.connect(false);
+    this.connect(isLocalViteDev());
   }
 
   public send(data: string): void {
@@ -295,6 +301,80 @@ export interface ConsoleExecResponse {
   duration_ms: number;
 }
 
+export interface SocArpEntry {
+  ip: string;
+  mac: string;
+  vendor: string;
+  is_gateway: boolean;
+  trusted: boolean;
+  nickname: string | null;
+}
+
+export interface SocArpWatchResponse {
+  checked_at: string;
+  gateway_ip: string | null;
+  gateway_mac: string | null;
+  gateway_spoofed: boolean;
+  duplicate_macs: { mac: string; ips: string[]; vendor: string }[];
+  status: "secure" | "warning" | "critical";
+  total_arp_hosts: number;
+  trusted_count: number;
+  rogue_count: number;
+  alerts: SecurityEventItem[];
+  entries: SocArpEntry[];
+}
+
+export interface SocAuditResponse {
+  checked_at: string;
+  posture_score: number;
+  firewall_profiles: { profile: string; enabled: boolean }[];
+  exposed_high_risk_ports: {
+    port: number;
+    service: string;
+    bind: string;
+    process: string;
+    pid: number;
+    advice: string;
+  }[];
+  syn_connections: number;
+  suspicious_remote_ips: { ip: string; connections: number }[];
+  flood_suspected: boolean;
+  checklist: { severity: "ok" | "warning" | "critical"; title: string; action: string }[];
+}
+
+export interface SecurityEventItem {
+  id: number;
+  category: string;
+  severity: "critical" | "high" | "medium" | "info";
+  title: string;
+  description: string;
+  source_ip: string | null;
+  source_mac: string | null;
+  z_score: number | null;
+  created_at: string;
+  acknowledged: boolean;
+}
+
+export interface SocAnomaliesResponse {
+  defcon: 1 | 2 | 3 | 4 | 5;
+  defcon_label: string;
+  reason: string;
+  posture_score: number;
+  arp_threat_active: boolean;
+  rogue_devices_count: number;
+  active_anomalies_count: number;
+  active_anomalies: SecurityEventItem[];
+  recent_events: SecurityEventItem[];
+}
+
+export interface TrustedDeviceItem {
+  mac: string;
+  nickname: string;
+  ip: string | null;
+  vendor: string | null;
+  added_at: string;
+}
+
 export const api = {
   getHealth: () => request<HealthResponse>("/api/health"),
 
@@ -412,6 +492,22 @@ export const api = {
     }),
   getWanHistory: () => request<WanHistoryResponse>("/api/wan/history"),
   checkWanNow: () => request<WanHistoryResponse>("/api/wan/check", { method: "POST" }),
+
+  // v7.0: Sentinel SOC
+  getSocArpWatch: () => request<SocArpWatchResponse>("/api/soc/arp-watch"),
+  getSocAudit: () => request<SocAuditResponse>("/api/soc/audit"),
+  getSocAnomalies: () => request<SocAnomaliesResponse>("/api/soc/anomalies"),
+  clearSocEvents: () => request<{ cleared: boolean }>("/api/soc/events", { method: "DELETE" }),
+  listTrustedDevices: () => request<TrustedDeviceItem[]>("/api/soc/trusted-devices"),
+  addTrustedDevice: (mac: string, nickname: string, ip?: string | null, vendor?: string | null) =>
+    request<TrustedDeviceItem>("/api/soc/trusted-devices", {
+      method: "POST",
+      body: JSON.stringify({ mac, nickname, ip: ip || null, vendor: vendor || null }),
+    }),
+  removeTrustedDevice: (mac: string) =>
+    request<{ deleted: boolean }>(`/api/soc/trusted-devices/${encodeURIComponent(mac)}`, {
+      method: "DELETE",
+    }),
   exportConfig: () => request<Record<string, unknown>>("/api/config/export"),
   importConfig: (payload: Record<string, unknown>) =>
     request<{ ok: boolean; imported_targets: number; imported_watchlist: number }>(

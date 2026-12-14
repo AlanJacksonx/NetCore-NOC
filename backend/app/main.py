@@ -12,15 +12,20 @@ from app.database import (
     acknowledge_all_incidents,
     add_watchlist_item,
     clear_incidents,
+    clear_security_events,
     delete_diagnostic,
+    delete_trusted_device,
     delete_watchlist_item,
     get_diagnostic,
     init_db,
     list_diagnostics,
     list_incidents,
     list_monitor_targets_db,
+    list_security_events,
+    list_trusted_devices,
     list_watchlist,
     save_diagnostic,
+    upsert_trusted_device,
 )
 from app.models import (
     AddTargetRequest,
@@ -72,6 +77,7 @@ from app.services.pro_tools import (
     run_dns_hijack_check,
     run_dual_stack_test,
 )
+from app.services.soc import get_soc_anomalies_and_defcon, run_arp_watch, run_soc_audit
 from app.services.speedtest import run_speedtest_websocket_session
 from app.services.traffic import (
     get_active_connections,
@@ -100,6 +106,13 @@ class ConsoleExecRequest(BaseModel):
     command: str = Field(..., min_length=1, max_length=255)
 
 
+class TrustedDeviceRequest(BaseModel):
+    mac: str = Field(..., min_length=12, max_length=23)
+    nickname: str = Field(..., min_length=1, max_length=64)
+    ip: Optional[str] = None
+    vendor: Optional[str] = None
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     await init_db()
@@ -116,7 +129,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="NetCore NOC — Central de Diagnóstico de Rede em Tempo Real",
-    version="6.0.0",
+    version="7.0.0",
     lifespan=lifespan,
 )
 
@@ -136,7 +149,7 @@ async def health() -> dict:
     return {
         "status": "ok",
         "service": "NetCore NOC",
-        "version": "6.0.0",
+        "version": "7.0.0",
         "routes": route_paths,
     }
 
@@ -466,6 +479,60 @@ async def api_wan_history() -> dict:
 @app.post("/api/wan/check")
 async def api_wan_check() -> dict:
     return await check_wan_now()
+
+
+# ---------------------------------------------------------------------------
+# v7.0: Sentinel SOC — ARP/MITM, Rogue Guard, Firewall Audit, Anomalias & DEFCON
+# ---------------------------------------------------------------------------
+
+@app.get("/api/soc/arp-watch")
+async def api_soc_arp_watch() -> dict:
+    return await run_arp_watch()
+
+
+@app.get("/api/soc/audit")
+async def api_soc_audit() -> dict:
+    return await run_soc_audit()
+
+
+@app.get("/api/soc/anomalies")
+async def api_soc_anomalies() -> dict:
+    return await get_soc_anomalies_and_defcon()
+
+
+@app.get("/api/soc/events")
+async def api_soc_events(
+    severity: Optional[str] = Query(default=None),
+    limit: int = Query(default=100, ge=1, le=500),
+) -> list[dict]:
+    return await list_security_events(severity=severity, limit=limit)
+
+
+@app.delete("/api/soc/events")
+async def api_clear_soc_events() -> dict:
+    await clear_security_events()
+    return {"cleared": True}
+
+
+@app.get("/api/soc/trusted-devices")
+async def api_list_trusted_devices() -> list[dict]:
+    return await list_trusted_devices()
+
+
+@app.post("/api/soc/trusted-devices")
+async def api_add_trusted_device(req: TrustedDeviceRequest) -> dict:
+    norm = normalize_mac(req.mac)
+    vendor = req.vendor or lookup_mac_vendor(norm)
+    return await upsert_trusted_device(norm, req.nickname, req.ip, vendor)
+
+
+@app.delete("/api/soc/trusted-devices/{mac}")
+async def api_delete_trusted_device(mac: str) -> dict:
+    norm = normalize_mac(mac)
+    deleted = await delete_trusted_device(norm)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Dispositivo confiável não encontrado.")
+    return {"deleted": True, "mac": norm}
 
 
 @app.get("/api/config/export")

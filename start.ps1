@@ -19,9 +19,9 @@ $RequirementsFile = Join-Path $BackendDir "requirements.txt"
 $NodeModulesDir = Join-Path $FrontendDir "node_modules"
 
 Write-Host ""
-Write-Host "========================================================================" -ForegroundColor Cyan
-Write-Host "  NetCore NOC v6.0 — Titan Modular & Gaming Edition (Central NOC Local)" -ForegroundColor Cyan
-Write-Host "========================================================================" -ForegroundColor Cyan
+Write-Host "===========================================================================" -ForegroundColor Cyan
+Write-Host "  NetCore NOC v7.0 — Sentinel SOC & Anomaly Defense Edition (NOC Local)" -ForegroundColor Cyan
+Write-Host "===========================================================================" -ForegroundColor Cyan
 Write-Host ""
 
 # 0. Encerramento forçado de processos ocupando portas 8000 e 5173
@@ -116,6 +116,20 @@ $backendProc = Start-Process `
     -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000" `
     -WorkingDirectory $BackendDir `
     -PassThru
+
+# Aguarda o Backend responder na porta 8000 antes de iniciar o Vite (evita ECONNRESET no boot)
+Write-Host "      Aguardando Backend FastAPI inicializar na porta 8000..." -ForegroundColor DarkGray
+for ($i = 0; $i -lt 20; $i++) {
+    try {
+        $resp = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/health" -TimeoutSec 1 -ErrorAction Stop
+        if ($resp.status -eq "ok") {
+            Write-Host "      Backend v$($resp.version) pronto!" -ForegroundColor Green
+            break
+        }
+    } catch {
+        Start-Sleep -Milliseconds 400
+    }
+}
 
 $frontendProc = Start-Process `
     -FilePath "cmd.exe" `

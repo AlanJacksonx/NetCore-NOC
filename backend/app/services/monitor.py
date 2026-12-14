@@ -21,6 +21,7 @@ from app.database import (
     upsert_monitor_target_db,
 )
 from app.models import AlertRules, MonitorTargetState, PingPoint
+from app.services.anomaly import anomaly_engine
 from app.services.network_utils import detect_default_gateway, ping_once, sanitize_target
 
 # Buffer de 5 minutos (300 pontos a 1s) para seletor de janela 30s / 60s / 5min
@@ -681,6 +682,14 @@ class MonitorManager:
                 ok, latency_ms, error = await ping_once(tracker.target, timeout_ms=900)
                 tracker.record(ok, latency_ms, error)
             await self._check_incidents(tracker)
+            state = tracker.to_state(self._rules)
+            await anomaly_engine.observe_target(
+                target=tracker.target,
+                label=tracker.label,
+                latency_ms=tracker.current_ms,
+                mos_score=state.mos_score,
+                burst_loss=state.burst_loss,
+            )
 
     async def _loop(self) -> None:
         while self._running:

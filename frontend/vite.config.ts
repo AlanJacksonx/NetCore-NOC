@@ -19,6 +19,20 @@ export default defineConfig({
         changeOrigin: true,
         timeout: 0,
         proxyTimeout: 0,
+        configure: (proxy) => {
+          proxy.on("error", (err: NodeJS.ErrnoException) => {
+            if (err.code === "ECONNRESET" || err.code === "EPIPE" || err.code === "ECONNABORTED") {
+              return;
+            }
+          });
+          proxy.on("proxyReqWs", (_proxyReq, _req, socket) => {
+            socket.on("error", (err: NodeJS.ErrnoException) => {
+              if (err.code === "ECONNRESET" || err.code === "EPIPE" || err.code === "ECONNABORTED") {
+                return;
+              }
+            });
+          });
+        },
       },
     },
   },

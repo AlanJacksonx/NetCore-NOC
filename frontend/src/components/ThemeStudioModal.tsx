@@ -151,9 +151,9 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                10 Temas Profissionais Curados
+                12 Temas Profissionais Curados
               </span>
-              <span className="font-mono text-[10px] noc-accent-text">OLED Ready</span>
+              <span className="font-mono text-[10px] noc-accent-text">OLED &amp; SOC Ready</span>
             </div>
             <div className="grid grid-cols-1 gap-2">
               {THEMES.map((t) => {
@@ -393,11 +393,25 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
             </div>
           </div>
 
-          {/* 6. Branding Personalizado & Aba Inicial */}
+          {/* 6. HUD Tático, Branding & Aba Inicial */}
           <div className="space-y-2.5 border-t border-white/10 pt-4">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Branding &amp; Aba Inicial
+              HUD Tático, Branding &amp; Aba Inicial
             </span>
+            <button
+              type="button"
+              onClick={() => update({ threatPulse: !settings.threatPulse })}
+              className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs transition ${
+                settings.threatPulse
+                  ? "noc-nav-active"
+                  : "border-white/10 bg-black/40 text-slate-400"
+              }`}
+            >
+              <span>Modo Alerta Visual (Threat Pulse DEFCON 1/2)</span>
+              <span className="font-mono text-[10px] font-bold">
+                {settings.threatPulse ? "ON" : "OFF"}
+              </span>
+            </button>
             <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"

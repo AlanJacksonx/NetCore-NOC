@@ -21,6 +21,7 @@ import {
   RefreshCw,
   Route,
   Shield,
+  ShieldAlert,
   ShieldCheck,
   Stethoscope,
   Terminal,
@@ -31,6 +32,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { AlertAndIncidentsDrawer } from "./components/AlertAndIncidentsDrawer";
+import { BlockIpModal } from "./components/BlockIpModal";
 import { CloudGamesView } from "./components/CloudGamesView";
 import { CommandPalette, PaletteAction } from "./components/CommandPalette";
 import { ConsoleView } from "./components/ConsoleView";
@@ -40,6 +42,7 @@ import { LanScannerView } from "./components/LanScannerView";
 import { LiveMonitor } from "./components/LiveMonitor";
 import { MtrLiveView } from "./components/MtrLiveView";
 import { OverviewView } from "./components/OverviewView";
+import { SocSentinelView } from "./components/SocSentinelView";
 import { SpeedtestView } from "./components/SpeedtestView";
 import { ThemeStudioModal } from "./components/ThemeStudioModal";
 import { ToastContainer, ToastMessage } from "./components/Toast";
@@ -47,7 +50,7 @@ import { ToolsView } from "./components/ToolsView";
 import { TopologyView } from "./components/TopologyView";
 import { TrafficView } from "./components/TrafficView";
 import { WatchlistView } from "./components/WatchlistView";
-import { api, openResilientWebSocket, ResilientWebSocket } from "./services/api";
+import { api, openResilientWebSocket, ResilientWebSocket, SocAnomaliesResponse } from "./services/api";
 import {
   AlertRules,
   FullDiagnosticReport,
@@ -65,11 +68,12 @@ import {
   ThemeSettings,
 } from "./utils/theme";
 
-const EXPECTED_BACKEND_VERSION = "6.0.0";
+const EXPECTED_BACKEND_VERSION = "7.0.0";
 
 type ActiveTab =
   | "overview"
   | "monitor"
+  | "soc"
   | "traffic"
   | "topology"
   | "mtr"
@@ -120,6 +124,8 @@ export default function App() {
     tx_mbps: 0,
   });
   const [lanDevices, setLanDevices] = useState<LanDevice[]>([]);
+  const [socStatus, setSocStatus] = useState<SocAnomaliesResponse | null>(null);
+  const [blockIpTarget, setBlockIpTarget] = useState<string | null>(null);
 
   const monitorWsRef = useRef<ResilientWebSocket | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
@@ -260,6 +266,20 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
+  // Polling leve (15s) do nível DEFCON Sentinel SOC para o badge superior
+  useEffect(() => {
+    const pollSoc = () => {
+      if (document.hidden) return;
+      api
+        .getSocAnomalies()
+        .then(setSocStatus)
+        .catch(() => {});
+    };
+    pollSoc();
+    const timer = window.setInterval(pollSoc, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const unreadIncidents = useMemo(
     () => incidents.filter((i) => !i.acknowledged).length,
     [incidents]
@@ -330,6 +350,12 @@ export default function App() {
         label: "Monitor Ao Vivo",
         desc: "SLA, MOS & Comparador",
         icon: <Activity className="h-4 w-4" />,
+      },
+      {
+        id: "soc",
+        label: "Segurança & SOC",
+        desc: "ARP/MITM, Firewall & Z-Score",
+        icon: <ShieldAlert className="h-4 w-4" />,
       },
       {
         id: "traffic",
@@ -421,6 +447,7 @@ export default function App() {
     monitor: wallboardMode
       ? `${themeSettings.brandName} — Modo Wallboard / TV`
       : "Monitoramento Contínuo em Tempo Real (SLA, MOS & Multi-Alvo)",
+    soc: "Sentinel SOC — Defesa Ativa, ARP/MITM & Anomalias Z-Score",
     traffic: "Monitor de Tráfego da Interface & Conexões Ativas",
     topology: "Mapa de Topologia Interativo da Rede",
     mtr: "MTR Ao Vivo (My Traceroute em Tempo Real)",
@@ -438,6 +465,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen noc-bg text-slate-100 flex flex-col lg:flex-row relative">
+      {/* Threat Pulse: linha neon sutil no topo em DEFCON 1 ou 2 */}
+      {themeSettings.threatPulse && socStatus && socStatus.defcon <= 2 && (
+        <div className="fixed inset-x-0 top-0 z-50 h-0.5 bg-gradient-to-r from-rose-500 via-amber-400 to-rose-500 noc-threat-bar pointer-events-none" />
+      )}
+
       {/* Sidebar Lateral Fixa & Colapsável */}
       {!wallboardMode && (
         <aside
@@ -514,9 +546,9 @@ export default function App() {
                 <div className="flex items-center justify-between text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Shield className="h-3.5 w-3.5 text-emerald-400" />
-                    Titan Modular
+                    Sentinel SOC
                   </span>
-                  <span className="font-mono text-[10px] font-bold noc-accent-text">v6.0</span>
+                  <span className="font-mono text-[10px] font-bold noc-accent-text">v7.0</span>
                 </div>
               </div>
             </div>
@@ -558,6 +590,26 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {/* Badge Tático DEFCON clicável */}
+            <button
+              type="button"
+              onClick={() => {
+                setWallboardMode(false);
+                setActiveTab("soc");
+              }}
+              title={socStatus?.reason || "Abrir Central Sentinel SOC"}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] font-bold transition ${
+                (socStatus?.defcon ?? 5) <= 2
+                  ? "border-rose-500/50 bg-rose-500/15 text-rose-300"
+                  : (socStatus?.defcon ?? 5) === 3
+                    ? "border-amber-500/45 bg-amber-500/15 text-amber-300"
+                    : "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
+              }`}
+            >
+              <ShieldAlert className="h-3.5 w-3.5" />
+              <span>DEFCON {socStatus?.defcon ?? 5}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -668,7 +720,8 @@ export default function App() {
 
         {/* Área Principal */}
         <main
-          className={`flex-1 p-5 sm:p-6 pb-14 w-full mx-auto relative z-10 ${
+          key={activeTab}
+          className={`noc-tab-enter flex-1 p-5 sm:p-6 pb-14 w-full mx-auto relative z-10 ${
             wallboardMode ? "max-w-none" : "max-w-[1600px]"
           }`}
         >
@@ -691,10 +744,19 @@ export default function App() {
               onNotify={notify}
             />
           )}
+          {activeTab === "soc" && (
+            <SocSentinelView
+              onInvestigateIp={handleQuickDiagnose}
+              onBlockIp={(ip) => setBlockIpTarget(ip)}
+              onDefconUpdated={setSocStatus}
+              onNotify={notify}
+            />
+          )}
           {activeTab === "traffic" && (
             <TrafficView
               onInspectRemoteIp={handleQuickDiagnose}
               onMonitorRemoteIp={handleAddToMonitor}
+              onBlockRemoteIp={(ip) => setBlockIpTarget(ip)}
               onNotify={notify}
             />
           )}
@@ -743,7 +805,7 @@ export default function App() {
         {/* Barra de Telemetria Inferior */}
         <footer className="sticky bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/80 px-5 py-1.5 font-mono text-[11px] text-slate-400 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="font-bold noc-accent-text">{themeSettings.brandName} v6.0</span>
+            <span className="font-bold noc-accent-text">{themeSettings.brandName} v7.0</span>
             <span className="hidden sm:inline text-slate-700">|</span>
             <button
               type="button"
@@ -809,6 +871,12 @@ export default function App() {
         rules={alertRules}
         onRulesUpdated={setAlertRules}
         onIncidentsChanged={refreshIncidents}
+        onNotify={notify}
+      />
+
+      <BlockIpModal
+        ip={blockIpTarget}
+        onClose={() => setBlockIpTarget(null)}
         onNotify={notify}
       />
 

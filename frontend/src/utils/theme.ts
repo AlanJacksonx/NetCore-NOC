@@ -8,7 +8,9 @@ export type ThemeId =
   | "crimson"
   | "arctic"
   | "amber"
-  | "nordic";
+  | "nordic"
+  | "sentinel"
+  | "biohazard";
 
 export type SurfaceStyle = "flat" | "hairline" | "glass" | "glow";
 export type DensityMode = "comfortable" | "compact";
@@ -27,6 +29,7 @@ export interface ThemeSettings {
   radius: RadiusMode;
   texture: TextureMode;
   sidebarCollapsed: boolean;
+  threatPulse: boolean;
   brandName: string;
   brandSubtitle: string;
   defaultTab: string;
@@ -124,6 +127,22 @@ export const THEMES: ThemeDefinition[] = [
     accent: "#88c0d0",
     accent2: "#a3be8c",
   },
+  {
+    id: "sentinel",
+    name: "Sentinel Stealth",
+    subtitle: "Preto fosco #030712 + Azul tático & aço escovado",
+    bg: "#030712",
+    accent: "#0ea5e9",
+    accent2: "#64748b",
+  },
+  {
+    id: "biohazard",
+    name: "Biohazard SOC",
+    subtitle: "Preto #000000 + Lima radioativo & alertas âmbar",
+    bg: "#000000",
+    accent: "#84cc16",
+    accent2: "#f59e0b",
+  },
 ];
 
 export const ACCENT_SWATCHES: { name: string; hex: string }[] = [
@@ -151,8 +170,9 @@ export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
   radius: "rounded",
   texture: "none",
   sidebarCollapsed: false,
+  threatPulse: true,
   brandName: "NetCore NOC",
-  brandSubtitle: "Apex Studio v5.0",
+  brandSubtitle: "Sentinel SOC v7.0",
   defaultTab: "overview",
 };
 
@@ -198,6 +218,7 @@ export function loadThemeSettings(): ThemeSettings {
         ? (parsed.texture as TextureMode)
         : "none",
       sidebarCollapsed: Boolean(parsed.sidebarCollapsed),
+      threatPulse: typeof parsed.threatPulse === "boolean" ? parsed.threatPulse : true,
       brandName:
         typeof parsed.brandName === "string" && parsed.brandName.trim()
           ? parsed.brandName
