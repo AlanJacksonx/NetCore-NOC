@@ -45,7 +45,7 @@ Combinando um backend assíncrono de alta performance (**FastAPI + asyncio + 60 
 <a id="preview"></a>
 ## Preview
 
-> Adicione seus prints na pasta [`docs/screenshots/`](docs/screenshots/) com os nomes abaixo para exibição automática no GitHub.
+> Capturas reais em resolução **Full HD (`1920×1080`)** rodando no Windows com o tema **OLED True Black (`#000000`)** e telemetria WebSocket ao vivo.
 
 | Visão Geral Executiva (OLED True Black) | Sentinel SOC — Radar DEFCON & Defesa Ativa |
 | :---: | :---: |
